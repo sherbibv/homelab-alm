@@ -36,10 +36,11 @@ jobs:
       - name: Install Helm
         uses: azure/setup-helm@v5
 
-      - name: Lint and render Helm chart
+      - name: Test Helm chart rendering
         run: |
+          chmod +x .github/ci-helpers/test-chart.sh
           helm lint ./deployment/helm
-          helm template ci ./deployment/helm --namespace ci-check >/dev/null
+          .github/ci-helpers/test-chart.sh
 
       - name: Build container image
         run: docker build -f deployment/Dockerfile -t homelab-alm:ci .
